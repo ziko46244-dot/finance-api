@@ -1,0 +1,29 @@
+erDiagram
+    USERS ||--o{ TRANSACTIONS : "1 : N (userId)"
+    CATEGORIES ||--o{ TRANSACTIONS : "1 : N (categoryId)"
+
+    USERS {
+        int id PK
+        string email UK
+        string name
+        string passwordHash
+        enum role "user | admin"
+        datetime createdAt
+    }
+    CATEGORIES {
+        int id PK
+        string name UK
+        enum type "INCOME | EXPENSE"
+        datetime createdAt
+    }
+    TRANSACTIONS {
+        int id PK
+        decimal amount
+        enum type "INCOME | EXPENSE"
+        string description
+        datetime date
+        int userId FK
+        int categoryId FK
+        datetime createdAt
+        datetime updatedAt
+    }
